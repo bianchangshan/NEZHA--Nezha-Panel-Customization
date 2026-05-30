@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>哪吒探针仪表板 + 鼠标碎玻璃特效</title>
+
+<style>
+* {
+  font-family: 'PingFang SC', 'Helvetica Neue', Helvetica, Arial, sans-serif !important;
+  text-shadow: 0px 0px 10px rgba(0, 0, 0, 0.9);
+  -webkit-text-fill-color: white;
+}
+
+html, body {
+  height: 100% !important;
+  margin: 0;
+  background: url("https://www.publicdomainpictures.net/pictures/610000/velka/seamless-floral-wallpaper-art-1715193626Gct.jpg") center center;
+  background-size: 500px;
+  animation: moveBackground 60s linear infinite;
+}
+
+@keyframes moveBackground {
+  from { background-position: 0% 0%; }
+  to { background-position: 0% -1500%; }
+}
+
+#root {
+  background-color: transparent !important;
+}
+
+@keyframes glass-shine {
+  0%, 100% { left: -100%; }
+  50% { left: 100%; }
+}
+
+header {
+  background: linear-gradient(180deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.08) 100%) !important;
+  backdrop-filter: blur(30px) saturate(200%) brightness(120%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(200%) brightness(120%) !important;
+  border-bottom: 1px solid rgba(255,255,255,0.3) !important;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.5) !important;
+}
+
+.flex { background-color: transparent !important; }
+
+.bg-card {
+  background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.03) 50%, rgba(255,255,255,0.06) 100%) !important;
+  backdrop-filter: blur(18px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+  border: 1px solid rgba(255,255,255,0.2) !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.35) !important;
+  box-sizing: border-box !important;
+}
+
+img[src*="https://api.dicebear.com/7.x/notionists/svg"] {
+  content: url("修改为你想要使用的头像") !important;
+  width: 100px !important;
+  height: auto !important;
+}
+
+img[src*="/dashboard/logo.svg"] {
+  content: url("修改为你想要使用的图标") !important;
+}
+
+footer { display: none !important; }
+
+.el-container {
+  background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0.1) 100%) !important;
+  backdrop-filter: blur(25px) saturate(200%) brightness(115%) !important;
+  -webkit-backdrop-filter: blur(25px) saturate(200%) brightness(115%) !important;
+  border: 1px solid rgba(255,255,255,0.3) !important;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.4) !important;
+  box-sizing: border-box !important;
+}
+
+.el-card, .el-message-box, .el-dialog {
+  background: linear-gradient(135deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.12) 100%) !important;
+  backdrop-filter: blur(30px) saturate(200%) brightness(120%) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(200%) brightness(120%) !important;
+  border: 1px solid rgba(255,255,255,0.35) !important;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.15), inset 0 2px 0 rgba(255,255,255,0.5), inset 0 -2px 0 rgba(255,255,255,0.1) !important;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.el-card::before, .el-message-box::before, .el-dialog::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transform: skewX(-15deg);
+  animation: glass-shine 5s ease-in-out infinite;
+}
+
+.el-card:hover {
+  transform: translateY(-3px) scale(1.01);
+  box-shadow: 0 16px 48px rgba(0,0,0,0.18), inset 0 2px 0 rgba(255,255,255,0.6), inset 0 -2px 0 rgba(255,255,255,0.15) !important;
+}
+
+.el-text, .el-button, .el-table, .el-form-item__label, .el-form-item__content, .el-menu-item, .el-submenu__title {
+  color: #fff !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3), 0 0 10px rgba(255,255,255,0.2);
+}
+
+.el-text-light, .el-button--text, .el-link {
+  color: #fff !important;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.4), 0 0 15px rgba(255,255,255,0.3);
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255,255,255,0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(255,255,255,0.03) 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, rgba(255,255,255,0.02) 0%, transparent 70%);
+}
+
+button, .btn {
+  background: linear-gradient(135deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.06) 100%) !important;
+  backdrop-filter: blur(15px) saturate(150%) !important;
+  -webkit-backdrop-filter: blur(15px) saturate(150%) !important;
+  border: 1px solid rgba(255,255,255,0.3) !important;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.1), inset 0 1px 0 rgba(255,255,255,0.4) !important;
+  transition: all 0.2s ease;
+}
+
+button:hover, .btn:hover {
+  background: linear-gradient(135deg, rgba(255,255,255,0.25) 0%, rgba(255,255,255,0.1) 100%) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.5) !important;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); border-radius: 4px; }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, rgba(255,255,255,0.2), rgba(255,255,255,0.1)); border-radius: 4px; border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(10px); }
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, rgba(255,255,255,0.3), rgba(255,255,255,0.15)); }
+
+.fragment {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(200,220,255,0.7));
+  box-shadow: 0 0 6px rgba(255,255,255,0.5);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  transform-origin: center;
+  animation: shatter 1.5s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes shatter {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) rotate(var(--angle)) scale(0.5); opacity: 0; }
+}
+
+#backToTop {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 1000;
+  background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.1) 100%) !important;
+  backdrop-filter: blur(20px) saturate(180%) brightness(115%) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(180%) brightness(115%) !important;
+  color: white;
+  border: 1px solid rgba(255,255,255,0.35) !important;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15), inset 0 1px 0 rgba(255,255,255,0.5), inset 0 -1px 0 rgba(255,255,255,0.1) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: none;
+  overflow: hidden;
+}
+
+#backToTop::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transform: skewX(-15deg);
+  animation: glass-shine 4s ease-in-out infinite;
+}
+
+#backToTop:hover {
+  transform: scale(1.15) translateY(-2px);
+  background: linear-gradient(135deg, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0.15) 100%) !important;
+  box-shadow: 0 12px 32px rgba(0,0,0,0.2), inset 0 2px 0 rgba(255,255,255,0.6), inset 0 -2px 0 rgba(255,255,255,0.15) !important;
+}
+
+#backToTop::before {
+  content: "🚀";
+  font-size: 24px;
+  display: block;
+  line-height: 60px;
+  text-align: center;
+}
+</style>
+</head>
+<body>
+
+<button id="backToTop"></button>
+
+<script>
+window.DisableAnimatedMan = true;
+
+var observerAdminTitle = new MutationObserver(function(mutations) {
+  mutations.forEach(function(mutation) {
+    mutation.addedNodes.forEach(function(node) {
+      if (node.nodeType === 1) {
+        var links = node.matches && node.matches('.transition-opacity') ? [node] : (node.querySelectorAll ? node.querySelectorAll('.transition-opacity') : []);
+        links.forEach(function(link) {
+          var textNode = Array.from(link.childNodes).find(function(n) { return n.nodeType === Node.TEXT_NODE && n.textContent.trim() === '哪吒监控'; });
+          if (textNode) { textNode.textContent = '哪吒云监控'; observerAdminTitle.disconnect(); }
+        });
+      }
+    });
+  });
+});
+observerAdminTitle.observe(document.body, { childList: true, subtree: true });
+
+document.addEventListener('click', function(e) { createShatterEffect(e.pageX, e.pageY); });
+
+function createShatterEffect(x, y) {
+  for (var i = 0; i < 20; i++) {
+    var fragment = document.createElement('div');
+    fragment.className = 'fragment';
+    var angle = Math.random() * 360;
+    var distance = Math.random() * 200 + 50;
+    var dx = Math.cos((angle * Math.PI) / 180) * distance;
+    var dy = Math.sin((angle * Math.PI) / 180) * distance;
+    fragment.style.left = x + 'px';
+    fragment.style.top = y + 'px';
+    fragment.style.setProperty('--dx', dx + 'px');
+    fragment.style.setProperty('--dy', dy + 'px');
+    fragment.style.setProperty('--angle', (Math.random() * 720) + 'deg');
+    document.body.appendChild(fragment);
+    setTimeout(function(f) { return function() { f.remove(); }; }(fragment), 1500);
+  }
+}
+
+window.addEventListener('scroll', function() {
+  var btn = document.getElementById('backToTop');
+  if (btn) btn.style.display = window.scrollY > 300 ? 'block' : 'none';
+});
+document.getElementById('backToTop').addEventListener('click', function() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
+
+</body>
+</html>

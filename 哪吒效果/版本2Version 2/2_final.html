@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>哪吒探针仪表板 + 液态玻璃效果+鼠标碎玻璃特效</title>
+
+<style>
+* {
+  font-family: 'PingFang SC', 'Helvetica Neue', Helvetica, Arial, sans-serif !important;
+  text-shadow: 0px 0px 10px rgba(0, 0, 0, 0.9);
+  -webkit-text-fill-color: white;
+}
+
+html, body {
+  height: 100% !important;
+  margin: 0;
+  background: url("https://raw.githubusercontent.com/lucasromerodb/liquid-glass-effect-macos/refs/heads/main/assets/flowers.jpg") center center;
+  background-size: 400px;
+  animation: moveBackground 60s linear infinite;
+}
+
+@keyframes moveBackground {
+  from { background-position: 0% 0%; }
+  to { background-position: 0% -1000%; }
+}
+
+#root {
+  background-color: transparent !important;
+}
+
+.bg-white, .flex { background-color: transparent !important; }
+footer { display: none !important; }
+
+img[src*="https://api.dicebear.com/7.x/notionists/svg"] {
+  content: url("修改为你想要使用的头像") !important;
+  width: 100px !important;
+  height: auto !important;
+}
+
+img[src*="/dashboard/logo.svg"] {
+  content: url("修改为你想要使用的图标") !important;
+}
+
+/* ========== 哪吒面板适配 ========== */
+
+.rounded-lg, .el-card, .el-container, .el-message-box, .el-dialog,
+.bg-card, .server-card, .modal, .dialog, .popup,
+.tabs, .tooltip, .status, .badge {
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 6px 6px rgba(0, 0, 0, 0.2), 0 0 20px rgba(0, 0, 0, 0.1);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 2.2);
+}
+
+/* 液态玻璃背景层 */
+.rounded-lg::before, .el-card::before, .el-container::before, .el-message-box::before, .el-dialog::before,
+.bg-card::before, .server-card::before, .modal::before, .dialog::before, .popup::before,
+.tabs::before, .tooltip::before, .status::before, .badge::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  filter: url(#glass-distortion);
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+}
+
+/* 液态玻璃色彩层 */
+.rounded-lg::after, .el-card::after, .el-container::after, .el-message-box::after, .el-dialog::after,
+.bg-card::after, .server-card::after, .modal::after, .dialog::after, .popup::after,
+.tabs::after, .tooltip::after, .status::after, .badge::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: inset 2px 2px 1px 0 rgba(255, 255, 255, 0.5),
+    inset -1px -1px 1px 1px rgba(255, 255, 255, 0.5);
+  pointer-events: none;
+}
+
+/* 内容层 */
+.rounded-lg > *, .el-card > *, .el-container > *, .el-message-box > *, .el-dialog > *,
+.bg-card > *, .server-card > *, .modal > *, .dialog > *, .popup > *,
+.tabs > *, .tooltip > *, .status > *, .badge > * {
+  position: relative;
+  z-index: 2;
+}
+
+.rounded-lg { border-radius: 1.8rem; padding: 0.4rem; }
+.rounded-lg:hover { padding: 0.6rem; }
+.bg-card { border-radius: 1.5rem; }
+.el-container { border-radius: 1.5rem; }
+.el-card, .el-message-box, .el-dialog { border-radius: 1.5rem; }
+.el-card:hover { transform: translateY(-3px) scale(1.01); }
+.server-card { border-radius: 1.5rem; }
+.server-card:hover { transform: translateY(-5px) scale(1.03); }
+.tabs { border-radius: 1rem; }
+.tooltip { border-radius: 0.8rem; }
+.status, .badge { border-radius: 0.8rem; }
+.modal, .dialog, .popup { border-radius: 1.5rem; }
+
+header, nav, .navbar {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+header::before, nav::before, .navbar::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  filter: url(#glass-distortion);
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+}
+
+header::after, nav::after, .navbar::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: inset 2px 2px 1px 0 rgba(255, 255, 255, 0.5),
+    inset -1px -1px 1px 1px rgba(255, 255, 255, 0.5);
+  pointer-events: none;
+}
+
+header > *, nav > *, .navbar > * {
+  position: relative;
+  z-index: 2;
+}
+
+button, .btn {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 2.2);
+  box-shadow: 0 6px 6px rgba(0, 0, 0, 0.2), 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+button::before, .btn::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  filter: url(#glass-distortion);
+  overflow: hidden;
+  isolation: isolate;
+  pointer-events: none;
+}
+
+button::after, .btn::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: inset 2px 2px 1px 0 rgba(255, 255, 255, 0.5),
+    inset -1px -1px 1px 1px rgba(255, 255, 255, 0.5);
+  pointer-events: none;
+}
+
+button > *, .btn > * {
+  position: relative;
+  z-index: 2;
+}
+
+button:hover, .btn:hover { transform: translateY(-2px) scale(1.05); }
+
+.progress-bar { border-radius: 2rem; }
+
+.el-text, .el-button, .el-table, .el-form-item__label, .el-form-item__content, .el-menu-item, .el-submenu__title {
+  color: #fff !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3), 0 0 10px rgba(255,255,255,0.2);
+}
+
+.el-text-light, .el-button--text, .el-link {
+  color: #fff !important;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.4), 0 0 15px rgba(255,255,255,0.3);
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); border-radius: 4px; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.3); }
+
+/* ========== 回到顶部 ========== */
+
+#backToTop {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 1000;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  font-size: 24px;
+  cursor: pointer;
+  display: none;
+  overflow: hidden;
+  box-shadow: 0 6px 6px rgba(0, 0, 0, 0.2), 0 0 20px rgba(0, 0, 0, 0.1);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 2.2);
+}
+
+#backToTop::after {
+  content: '🚀';
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 24px;
+}
+
+#backToTop:hover { transform: scale(1.15) translateY(-2px); }
+
+/* ========== 碎玻璃特效 ========== */
+
+.fragment {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(200,220,255,0.7));
+  box-shadow: 0 0 6px rgba(255,255,255,0.5);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+  transform-origin: center;
+  animation: shatter 1.5s ease-out forwards;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+@keyframes shatter {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) rotate(var(--angle)) scale(0.5); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- SVG滤镜 -->
+<svg style="display: none">
+  <filter id="glass-distortion" x="0%" y="0%" width="100%" height="100%" filterUnits="objectBoundingBox">
+    <feTurbulence type="fractalNoise" baseFrequency="0.001 0.005" numOctaves="1" seed="17" result="turbulence"/>
+    <feComponentTransfer in="turbulence" result="mapped">
+      <feFuncR type="gamma" amplitude="1" exponent="10" offset="0.5"/>
+      <feFuncG type="gamma" amplitude="0" exponent="1" offset="0"/>
+      <feFuncB type="gamma" amplitude="0" exponent="1" offset="0.5"/>
+    </feComponentTransfer>
+    <feGaussianBlur in="turbulence" stdDeviation="3" result="softMap"/>
+    <feSpecularLighting in="softMap" surfaceScale="5" specularConstant="1" specularExponent="100" lighting-color="white" result="specLight">
+      <fePointLight x="-200" y="-200" z="300"/>
+    </feSpecularLighting>
+    <feComposite in="specLight" operator="arithmetic" k1="0" k2="1" k3="1" k4="0" result="litImage"/>
+    <feDisplacementMap in="SourceGraphic" in2="softMap" scale="200" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+
+<button id="backToTop"></button>
+
+<script>
+window.DisableAnimatedMan = true;
+
+var observerAdminTitle = new MutationObserver(function(mutations) {
+  mutations.forEach(function(mutation) {
+    mutation.addedNodes.forEach(function(node) {
+      if (node.nodeType === 1) {
+        var links = node.matches && node.matches('.transition-opacity') ? [node] : (node.querySelectorAll ? node.querySelectorAll('.transition-opacity') : []);
+        links.forEach(function(link) {
+          var textNode = Array.from(link.childNodes).find(function(n) { return n.nodeType === Node.TEXT_NODE && n.textContent.trim() === '哪吒监控'; });
+          if (textNode) { textNode.textContent = '哪吒云监控'; observerAdminTitle.disconnect(); }
+        });
+      }
+    });
+  });
+});
+observerAdminTitle.observe(document.body, { childList: true, subtree: true });
+
+document.addEventListener('click', function(e) { createShatterEffect(e.pageX, e.pageY); });
+
+function createShatterEffect(x, y) {
+  for (var i = 0; i < 20; i++) {
+    var fragment = document.createElement('div');
+    fragment.className = 'fragment';
+    var angle = Math.random() * 360;
+    var distance = Math.random() * 200 + 50;
+    var dx = Math.cos((angle * Math.PI) / 180) * distance;
+    var dy = Math.sin((angle * Math.PI) / 180) * distance;
+    fragment.style.left = x + 'px';
+    fragment.style.top = y + 'px';
+    fragment.style.setProperty('--dx', dx + 'px');
+    fragment.style.setProperty('--dy', dy + 'px');
+    fragment.style.setProperty('--angle', (Math.random() * 720) + 'deg');
+    document.body.appendChild(fragment);
+    setTimeout(function(f) { return function() { f.remove(); }; }(fragment), 1500);
+  }
+}
+
+window.addEventListener('scroll', function() {
+  var btn = document.getElementById('backToTop');
+  if (btn) btn.style.display = window.scrollY > 300 ? 'block' : 'none';
+});
+document.getElementById('backToTop').addEventListener('click', function() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
+
+</body>
+</html>
